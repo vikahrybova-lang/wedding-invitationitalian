@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuri & Viktoria | 20.08.2026</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Montserrat',sans-serif;
+color:#444;
+line-height:1.8;
+background:#faf8f5;
+overflow-x:hidden;
+}
+
+/* ENVELOPE */
+#envelope{
+position:fixed;
+inset:0;
+background:radial-gradient(circle,#fff,#f4efe9);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+transition:1s ease;
+}
+
+.envelope-card{
+text-align:center;
+padding:50px;
+background:#fff;
+border-radius:20px;
+box-shadow:0 25px 70px rgba(0,0,0,.15);
+animation:float 2.5s ease-in-out infinite;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+
+.envelope-card button{
+margin-top:20px;
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:#8d7458;
+color:#fff;
+cursor:pointer;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:#fff;
+background:
+linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),
+#8d7458;
+background-attachment:fixed;
+}
+
+.hero h1{
+font-family:'Cormorant Garamond',serif;
+font-size:5rem;
+font-weight:300;
+}
+
+.hero p{font-size:1.4rem;margin-top:15px;}
+
+/* SECTIONS */
+.section{
+max-width:1000px;
+margin:auto;
+padding:90px 20px;
+text-align:center;
+
+opacity:0;
+transform:translateY(80px) scale(.98);
+filter:blur(8px);
+transition:1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+.section.show{
+opacity:1;
+transform:translateY(0) scale(1);
+filter:blur(0);
+}
+
+h2{
+font-family:'Cormorant Garamond',serif;
+font-size:3rem;
+color:#8d7458;
+margin-bottom:30px;
+}
+
+.card{
+background:#fff;
+padding:40px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,.08);
+margin:30px 0;
+}
+
+.btn{
+display:inline-block;
+padding:16px 35px;
+background:#8d7458;
+color:#fff;
+text-decoration:none;
+border-radius:50px;
+transition:.3s;
+}
+
+.btn:hover{transform:translateY(-3px);opacity:.9;}
+
+/* TIMER */
+.countdown{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.time-box{
+background:#fff;
+padding:25px;
+min-width:120px;
+border-radius:16px;
+box-shadow:0 10px 25px rgba(0,0,0,.10);
+text-align:center;
+}
+
+.time-box span{
+display:block;
+font-size:2.4rem;
+color:#8d7458;
+font-weight:bold;
+}
+
+/* COLORS */
+.palette{
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:25px;
+}
+
+.color{
+width:90px;
+height:90px;
+border-radius:50%;
+box-shadow:0 12px 25px rgba(0,0,0,.15);
+}
+
+.ivory{background:#F6F1EA;}
+.champagne{background:#EADBC8;}
+.beige{background:#D9C8B4;}
+.rose{background:#D9B8B1;}
+.sage{background:#B8C1AE;}
+.chocolate{background:#4B2E2A;}
+
+/* FOOTER */
+.footer{
+text-align:center;
+padding:60px;
+background:#f4efe9;
+}
+
+.footer h3{
+font-family:'Cormorant Garamond',serif;
+font-size:2.5rem;
+color:#8d7458;
+}
+
+@media(max-width:768px){
+.hero h1{font-size:3.2rem;}
+h2{font-size:2.2rem;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENVELOPE -->
+<div id="envelope">
+  <div class="envelope-card">
+    <h2>Yuri & Viktoria</h2>
+    <p>Aprite il vostro invito</p>
+    <button onclick="openInvite()">Apri</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<h1>Yuri & Viktoria</h1>
+<p>20 agosto 2026</p>
+</div>
+</section>
+
+<!-- INVITO -->
+<section class="section">
+<h2>Cari familiari e amici!</h2>
+
+<p>
+Ci sono momenti nella vita che desideriamo condividere con le persone più care.<br><br>
+
+Per noi, questo momento sarà il giorno in cui uniremo le nostre vite e i nostri cuori.<br><br>
+
+Vi invitiamo a essere con noi e a condividere la gioia del nostro matrimonio, pieno di amore, felicità e ricordi indimenticabili.<br><br>
+
+Saremo felici di avervi con noi in questo giorno speciale.
+</p>
+</section>
+
+<!-- TIMER -->
+<section class="section">
+<h2>Manca al matrimonio</h2>
+
+<div class="card">
+<div class="countdown">
+<div class="time-box"><span id="days">0</span> Giorni</div>
+<div class="time-box"><span id="hours">0</span> Ore</div>
+<div class="time-box"><span id="minutes">0</span> Minuti</div>
+<div class="time-box"><span id="seconds">0</span> Secondi</div>
+</div>
+</div>
+</section>
+
+<!-- CERIMONIA -->
+<section class="section">
+<h2>Cerimonia</h2>
+<div class="card">
+<h3>13:00</h3>
+<p>Basilica dell'Assunta del Sacro Monte di Varallo</p>
+<p>Via Fra Bernardino Caimi, 20</p>
+<p>13019 Varallo VC, Italia</p>
+
+<a class="btn" target="_blank"
+href="https://www.google.com/maps?q=Basilica+dell'Assunta+del+Sacro+Monte+di+Varallo">
+Apri Google Maps
+</a>
+</div>
+</section>
+
+<!-- BANCHETTO -->
+<section class="section">
+<h2>Banchetto</h2>
+<div class="card">
+<h3>17:00</h3>
+<p>Ristorante La Tenuta del Sole</p>
+<p>Via Molino della Resiga, 14</p>
+<p>28010 Fontaneto d'Agogna NO, Italia</p>
+
+<a class="btn" target="_blank"
+href="https://www.google.com/maps?q=Ristorante+La+Tenuta+del+Sole">
+Apri Google Maps
+</a>
+</div>
+</section>
+
+<!-- DRESS CODE -->
+<section class="section">
+<h2>Dress Code</h2>
+
+<p>
+Saremmo felici se voleste contribuire all’atmosfera del nostro matrimonio scegliendo abiti nei colori della nostra palette.
+</p>
+
+<p>Colori consigliati:</p>
+
+<div class="palette">
+<div class="color ivory"></div>
+<div class="color champagne"></div>
+<div class="color beige"></div>
+<div class="color rose"></div>
+<div class="color sage"></div>
+<div class="color chocolate"></div>
+</div>
+</section>
+
+<!-- FLOWERS -->
+<section class="section">
+<h2>Invece dei fiori</h2>
+
+<p>
+Cari ospiti!<br><br>
+
+Vi chiediamo gentilmente di non regalarci fiori.<br><br>
+
+Se desiderate contribuire al nostro giorno speciale, saremo felici di ricevere una bottiglia di bevanda a vostra scelta per la nostra collezione di famiglia.<br><br>
+
+Ogni bottiglia farà parte dei nostri futuri festeggiamenti e ricordi.<br><br>
+
+Il regalo più prezioso per noi sarà la vostra presenza.
+</p>
+</section>
+
+<!-- RSVP -->
+<section class="section">
+<h2>RSVP</h2>
+
+<p>Vi preghiamo di confermare la vostra presenza entro il 1 luglio 2026.</p>
+
+<a class="btn" target="_blank"
+href="https://wa.me/447493885738">
+Conferma su WhatsApp
+</a>
+</section>
+
+<!-- FOOTER -->
+<section class="footer">
+<h3>Con amore</h3>
+<p>Yuri & Viktoria</p>
+<p>20.08.2026</p>
+</section>
+
+<script>
+
+/* ENVELOPE */
+function openInvite(){
+document.getElementById("envelope").style.opacity="0";
+setTimeout(()=>document.getElementById("envelope").remove(),800);
+}
+
+/* TIMER */
+const weddingDate = new Date("August 20, 2026 13:00:00").getTime();
+
+setInterval(()=>{
+const now = new Date().getTime();
+const d = weddingDate - now;
+
+document.getElementById("days").innerText = Math.floor(d/(1000*60*60*24));
+document.getElementById("hours").innerText = Math.floor((d%(1000*60*60*24))/(1000*60*60));
+document.getElementById("minutes").innerText = Math.floor((d%(1000*60*60))/(1000*60));
+document.getElementById("seconds").innerText = Math.floor((d%(1000*60))/1000);
+},1000);
+
+/* ANIMATION */
+const sections=document.querySelectorAll('.section');
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){
+e.target.classList.add('show');
+}
+});
+},{threshold:0.1});
+
+sections.forEach(s=>{
+observer.observe(s);
+s.classList.add('show');
+});
+
+</script>
+
+</body>
+</html>
